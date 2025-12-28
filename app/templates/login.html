@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+
+{% block title %}Login - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="card card--narrow">
+    <div class="pagehead pagehead--row">
+      <h1 class="h1">Acesso interno</h1>
+      <button class="btn btn--ghost" type="button" data-help-open data-help-section="login">?</button>
+    </div>
+    <p class="muted">Informe a senha definida em <code>.env</code> (<code>APP_PASSWORD</code>).</p>
+
+    <div class="callout">
+      <div class="callout__title">Passo a passo</div>
+      <ol class="steps">
+        <li>Abra o arquivo <strong>.env</strong> deste projeto.</li>
+        <li>Defina uma senha forte em <strong>APP_PASSWORD</strong>.</li>
+        <li>Digite a senha abaixo para entrar.</li>
+      </ol>
+    </div>
+
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <label class="label">
+        Senha
+        <input class="input" name="password" type="password" autocomplete="current-password" required />
+      </label>
+      <button class="btn" type="submit">Entrar</button>
+    </form>
+  </div>
+{% endblock %}

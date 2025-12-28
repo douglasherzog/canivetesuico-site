@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block title %}Achados - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead">
+    <h1 class="h1">Achados</h1>
+  </div>
+
+  <div class="callout">
+    <div class="callout__title">Passo a passo</div>
+    <ol class="steps">
+      <li>Selecione a <strong>Avaliação</strong> correta (para rastreabilidade).</li>
+      <li>Descreva impacto e contexto de forma clara e objetiva.</li>
+      <li>Em <strong>Evidência</strong>, registre apenas o necessário (referências/IDs/horário), evitando dados sensíveis.</li>
+      <li>Em <strong>Recomendação</strong>, descreva a correção de forma prática (hardening/validação/logs).</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Novo achado</h2>
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="form--grid">
+        <label class="label">
+          Avaliação
+          <select class="input" name="engagement_id" required>
+            <option value="">Selecione...</option>
+            {% for e in engagements %}
+              <option value="{{ e.id }}">{{ e.client.name }} — {{ e.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="label">
+          Severidade
+          <select class="input" name="severity">
+            <option>Crítica</option>
+            <option>Alta</option>
+            <option selected>Média</option>
+            <option>Baixa</option>
+            <option>Informativa</option>
+          </select>
+        </label>
+        <label class="label">
+          Título
+          <input class="input" name="title" required />
+        </label>
+      </div>
+
+      <label class="label">
+        Descrição
+        <textarea class="input" name="description" rows="4"></textarea>
+      </label>
+      <label class="label">
+        Evidência
+        <textarea class="input" name="evidence" rows="4" placeholder="URLs, parâmetros, prints (referência), headers, horários..."></textarea>
+      </label>
+      <label class="label">
+        Recomendação
+        <textarea class="input" name="recommendation" rows="4"></textarea>
+      </label>
+      <button class="btn" type="submit">Salvar</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Lista</h2>
+    <div class="table">
+      <div class="table__row table__head">
+        <div>Sev.</div>
+        <div>Título</div>
+        <div>Avaliação</div>
+        <div>Cliente</div>
+      </div>
+      {% for f in items %}
+        <div class="table__row">
+          <div><span class="pill pill--{{ f.severity|lower }}">{{ f.severity }}</span></div>
+          <div>{{ f.title }}</div>
+          <div>{{ f.engagement.title }}</div>
+          <div>{{ f.engagement.client.name }}</div>
+        </div>
+      {% else %}
+        <div class="muted">Nenhum achado cadastrado.</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <h1 class="h1">Dashboard</h1>
+
+  <div class="callout">
+    <div class="callout__title">Passo a passo (fluxo recomendado)</div>
+    <ol class="steps">
+      <li>Cadastre o <strong>Cliente</strong>.</li>
+      <li>Crie uma <strong>Avaliação</strong> e registre <strong>escopo</strong> + <strong>autorização</strong>.</li>
+      <li>Documente <strong>Achados</strong> com evidências e recomendações.</li>
+      <li>(Opcional) Use <strong>Dorks/Templates</strong> apenas como base interna e sempre dentro de escopo.</li>
+    </ol>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat__label">Clientes</div>
+      <div class="stat__value">{{ clients_count }}</div>
+    </div>
+    <div class="stat">
+      <div class="stat__label">Avaliações</div>
+      <div class="stat__value">{{ engagements_count }}</div>
+    </div>
+    <div class="stat">
+      <div class="stat__label">Achados</div>
+      <div class="stat__value">{{ findings_count }}</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <a class="card card--link" href="{{ url_for('main.clients') }}">
+      <div class="h2">Clientes</div>
+      <div class="muted">Cadastre empresas e contatos.</div>
+    </a>
+    <a class="card card--link" href="{{ url_for('main.engagements') }}">
+      <div class="h2">Avaliações</div>
+      <div class="muted">Registre escopo e autorização.</div>
+    </a>
+    <a class="card card--link" href="{{ url_for('main.findings') }}">
+      <div class="h2">Achados</div>
+      <div class="muted">Documente evidências e recomendações.</div>
+    </a>
+  </div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+
+{% block title %}Importar do site - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead pagehead--row">
+    <h1 class="h1">Importar do site</h1>
+    <a class="btn btn--ghost" href="{{ url_for('main.dorks') }}">Voltar</a>
+  </div>
+
+  <div class="card">
+    <div class="flash flash--info">
+      <div class="flash__item flash__item--info">
+        Use apenas em ambiente autorizado. O crawl é limitado ao mesmo host e possui limites de páginas/timeout.
+      </div>
+    </div>
+
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <label class="label">
+        URL base (ex.: https://exemplo.com)
+        <input class="input" name="base_url" placeholder="https://exemplo.com" required />
+      </label>
+
+      <div class="form--grid">
+        <label class="label">
+          Máximo de páginas (10-500)
+          <input class="input" name="max_pages" type="number" min="10" max="500" value="80" />
+        </label>
+        <label class="label">
+          Timeout por requisição (3-30s)
+          <input class="input" name="timeout_seconds" type="number" min="3" max="30" value="10" />
+        </label>
+      </div>
+
+      <button class="btn" type="submit">Analisar e sugerir dorks</button>
+    </form>
+  </div>
+{% endblock %}

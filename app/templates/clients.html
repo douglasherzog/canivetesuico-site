@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block title %}Clientes - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead">
+    <h1 class="h1">Clientes</h1>
+  </div>
+
+  <div class="callout">
+    <div class="callout__title">Passo a passo</div>
+    <ol class="steps">
+      <li>Cadastre a empresa/cliente e um contato principal.</li>
+      <li>Depois vá em <strong>Avaliações</strong> para registrar escopo e autorização.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Novo cliente</h2>
+    <form method="post" class="form form--grid">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <label class="label">
+        Nome
+        <input class="input" name="name" required />
+      </label>
+      <label class="label">
+        Contato (nome)
+        <input class="input" name="contact_name" />
+      </label>
+      <label class="label">
+        Contato (email)
+        <input class="input" name="contact_email" type="email" />
+      </label>
+      <label class="label">
+        Contato (telefone)
+        <input class="input" name="contact_phone" />
+      </label>
+      <button class="btn" type="submit">Salvar</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Lista</h2>
+    <div class="table">
+      <div class="table__row table__head">
+        <div>Nome</div>
+        <div>Contato</div>
+        <div>Email</div>
+        <div>Telefone</div>
+      </div>
+      {% for c in items %}
+        <div class="table__row">
+          <div>{{ c.name }}</div>
+          <div>{{ c.contact_name or '-' }}</div>
+          <div>{{ c.contact_email or '-' }}</div>
+          <div>{{ c.contact_phone or '-' }}</div>
+        </div>
+      {% else %}
+        <div class="muted">Nenhum cliente cadastrado.</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,56 @@
+{% extends 'base.html' %}
+
+{% block title %}Revisar sugestões - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead pagehead--row">
+    <h1 class="h1">Revisar sugestões</h1>
+    <div class="actions">
+      <a class="btn btn--ghost" href="{{ url_for('main.dorks_import_site') }}">Voltar</a>
+      <a class="btn btn--ghost" href="{{ url_for('main.dorks') }}">Dorks</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="callout">
+      <div class="callout__title">Origem</div>
+      <div class="mono muted">{{ base_url }}</div>
+    </div>
+
+    {% if suggestions %}
+      <form method="post" action="{{ url_for('main.dorks_import_site_commit') }}" class="form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <div class="table">
+          <div class="table__row table__head">
+            <div>Salvar</div>
+            <div>Título / Query</div>
+            <div>Propósito</div>
+            <div>Categoria</div>
+            <div>Engine</div>
+          </div>
+
+          {% for s in suggestions %}
+            <div class="table__row">
+              <div>
+                <input type="checkbox" name="selected" value="{{ loop.index0 }}" checked />
+              </div>
+              <div>
+                <div class="strong">{{ s.title }}</div>
+                <div class="mono muted">{{ s.query_text }}</div>
+              </div>
+              <div class="muted">{{ s.purpose or '-' }}</div>
+              <div>{{ s.category or '-' }}</div>
+              <div class="muted">{{ s.engine or '-' }}</div>
+            </div>
+          {% endfor %}
+        </div>
+
+        <div class="actions">
+          <button class="btn" type="submit">Salvar selecionados</button>
+        </div>
+      </form>
+    {% else %}
+      <div class="muted">Nenhuma sugestão gerada.</div>
+    {% endif %}
+  </div>
+{% endblock %}

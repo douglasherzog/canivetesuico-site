@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Importar Dorks - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead pagehead--row">
+    <h1 class="h1">Importar dorks</h1>
+    <a class="btn btn--ghost" href="{{ url_for('main.dorks') }}">Voltar</a>
+  </div>
+
+  <div class="card">
+    <div class="callout">
+      <div class="callout__title">Formato do CSV</div>
+      <div class="muted">Cabeçalho obrigatório. Colunas aceitas:</div>
+      <div class="mono muted">title, query (ou query_text), purpose, tags, notes, status, category</div>
+    </div>
+
+    <form method="post" enctype="multipart/form-data" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <label class="label">
+        Arquivo CSV
+        <input class="input" type="file" name="file" accept=".csv,text/csv" required />
+      </label>
+      <button class="btn" type="submit">Importar</button>
+    </form>
+  </div>
+{% endblock %}

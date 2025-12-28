@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Templates - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead">
+    <h1 class="h1">Templates (substituição)</h1>
+  </div>
+
+  <div class="callout">
+    <div class="callout__title">Passo a passo</div>
+    <ol class="steps">
+      <li>Defina placeholders (ex.: <strong>target</strong>, <strong>keyword</strong>) separados por vírgula.</li>
+      <li>No campo Template, use <strong>{{'{{'}}target{{'}}'}}</strong> para marcar onde substituir.</li>
+      <li>Depois clique em <strong>Usar</strong> para preencher os valores e gerar o preview.</li>
+      <li>Se quiser padronizar, copie o preview e salve como um <strong>Dork</strong>.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <div class="flash">
+      <div class="flash__item flash__item--info">
+        O sistema não fornece dorks prontos. Aqui você cadastra templates internos e usa apenas dentro de escopo autorizado.
+      </div>
+    </div>
+
+    <h2 class="h2">Novo template</h2>
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="form--grid">
+        <label class="label">
+          Título
+          <input class="input" name="title" required />
+        </label>
+        <label class="label">
+          Placeholders (vírgula)
+          <input class="input" name="placeholders" placeholder="ex.: target, keyword" />
+        </label>
+      </div>
+      <label class="label">
+        Template
+        <textarea class="input" name="template" rows="3" placeholder="Use {{target}} e {{keyword}}"></textarea>
+      </label>
+      <label class="label">
+        Notas internas
+        <textarea class="input" name="notes" rows="3"></textarea>
+      </label>
+      <button class="btn" type="submit">Salvar</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Lista</h2>
+    <div class="table">
+      <div class="table__row table__head">
+        <div>Título</div>
+        <div>Placeholders</div>
+        <div>Criado</div>
+        <div>Ações</div>
+      </div>
+      {% for t in items %}
+        <div class="table__row">
+          <div>{{ t.title }}</div>
+          <div class="mono">{{ t.placeholders or '-' }}</div>
+          <div>{{ t.created_at.strftime('%Y-%m-%d') }}</div>
+          <div class="actions">
+            <a class="btn btn--ghost" href="{{ url_for('main.dork_template_use', template_id=t.id) }}">Usar</a>
+            <form method="post" action="{{ url_for('main.dork_template_delete', template_id=t.id) }}" onsubmit="return confirm('Excluir este template?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn btn--danger" type="submit">Excluir</button>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <div class="muted">Nenhum template cadastrado.</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

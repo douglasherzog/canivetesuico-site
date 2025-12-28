@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+
+{% block title %}Usar Template - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead pagehead--row">
+    <h1 class="h1">Usar template</h1>
+    <a class="btn btn--ghost" href="{{ url_for('main.dork_templates') }}">Voltar</a>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">{{ t.title }}</h2>
+    <div class="muted">Template:</div>
+    <div class="card card--sub mono">{{ t.template }}</div>
+
+    <div class="callout">
+      <div class="callout__title">Passo a passo</div>
+      <ol class="steps">
+        <li>Preencha os placeholders com valores do <strong>escopo autorizado</strong>.</li>
+        <li>Clique em <strong>Gerar preview</strong> para validar o resultado.</li>
+        <li>Se fizer sentido para a equipe, registre o resultado como <strong>Dork</strong> (com categoria, tags e status).</li>
+      </ol>
+    </div>
+
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      {% if placeholders %}
+        <div class="form--grid">
+          {% for p in placeholders %}
+            <label class="label">
+              {{ p }}
+              <input class="input" name="{{ p }}" value="{{ values.get(p, '') }}" />
+            </label>
+          {% endfor %}
+        </div>
+      {% else %}
+        <div class="muted">Este template não define placeholders.</div>
+      {% endif %}
+      <button class="btn" type="submit">Gerar preview</button>
+    </form>
+  </div>
+
+  {% if rendered is not none %}
+    <div class="card">
+      <h2 class="h2">Preview</h2>
+      <div class="mono card card--sub">{{ rendered }}</div>
+      <div class="muted">Você pode copiar e usar conforme autorização e escopo.</div>
+    </div>
+  {% endif %}
+{% endblock %}

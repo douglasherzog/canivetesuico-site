@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+
+{% block title %}Relatório de Auditoria - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead pagehead--row">
+    <h1 class="h1">Relatório de Auditoria</h1>
+    <div class="actions">
+      <a class="btn btn--ghost" href="{{ url_for('main.audit') }}">Nova auditoria</a>
+      <a class="btn btn--ghost" href="{{ url_for('main.audit_report_json', report_id=report.id) }}">Baixar JSON</a>
+      <a class="btn btn--ghost" href="{{ url_for('main.audit_report_pdf', report_id=report.id) }}">Baixar PDF</a>
+      {% if view == 'executive' %}
+        <a class="btn btn--ghost" href="{{ url_for('main.audit_report', report_id=report.id) }}">Visão técnica</a>
+      {% else %}
+        <a class="btn btn--ghost" href="{{ url_for('main.audit_report', report_id=report.id, view='executive') }}">Visão executiva</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="callout">
+      <div class="callout__title">Alvo</div>
+      <div class="mono muted">{{ report.target }}</div>
+      <div class="muted">Base URL: <span class="mono">{{ report.base_url }}</span></div>
+      <div class="muted">Modo: <span class="mono">{{ report.mode }}</span></div>
+      <div class="muted">Crawl: <span class="mono">{{ report.max_pages }}</span> páginas (máx.)</div>
+      <div class="muted">Timeout: <span class="mono">{{ report.timeout_seconds }}s</span></div>
+      {% if data.meta.justification %}
+        <div class="muted">ROE/Justificativa: <span class="mono">{{ data.meta.justification }}</span></div>
+      {% endif %}
+    </div>
+
+    <div class="callout">
+      <div class="callout__title">Resumo</div>
+      <div class="muted">URLs crawleadas: <span class="mono">{{ data.meta.crawled_urls or 0 }}</span></div>
+      <div class="muted">Status: <span class="mono">{{ data.meta.status_code or '-' }}</span></div>
+      <div class="muted">Final URL: <span class="mono">{{ data.meta.final_url or '-' }}</span></div>
+      {% if counts %}
+        <div class="muted">Severidades: <span class="mono">Alta={{ counts['Alta'] }}, Média={{ counts['Média'] }}, Baixa={{ counts['Baixa'] }}, Info={{ counts['Info'] }}</span></div>
+      {% endif %}
+    </div>
+
+    {% if view == 'executive' %}
+      <div class="callout">
+        <div class="callout__title">Visão executiva</div>
+        <div class="muted">Este relatório indica riscos potenciais e oportunidades de melhoria. Recomenda-se priorizar correções por severidade e confirmar impacto com validação técnica.</div>
+      </div>
+
+      {% if top_findings %}
+        <h2 class="h2">Principais pontos (prioridade)</h2>
+        <div class="table">
+          <div class="table__row table__head">
+            <div>Severidade</div>
+            <div>Achado</div>
+            <div>Recomendação</div>
+          </div>
+          {% for f in top_findings %}
+            <div class="table__row">
+              <div><span class="pill">{{ f.severity }}</span></div>
+              <div>
+                <div class="strong">{{ f.title }}</div>
+                <div class="muted">{{ f.description }}</div>
+              </div>
+              <div class="muted">{{ f.recommendation }}</div>
+            </div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endif %}
+
+    {% if data.findings %}
+      <h2 class="h2">Achados</h2>
+      <div class="table">
+        <div class="table__row table__head">
+          <div>Severidade</div>
+          <div>Título</div>
+          <div>Detalhes</div>
+        </div>
+
+        {% for f in data.findings %}
+          <div class="table__row">
+            <div><span class="pill">{{ f.severity }}</span></div>
+            <div>
+              <div class="strong">{{ f.title }}</div>
+              <div class="muted">{{ f.description }}</div>
+            </div>
+            <div>
+              <div class="mono muted">{{ f.evidence }}</div>
+              <div class="muted"><strong>Recomendação:</strong> {{ f.recommendation }}</div>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="muted">Nenhum achado registrado.</div>
+    {% endif %}
+  </div>
+{% endblock %}

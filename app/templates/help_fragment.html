@@ -1,0 +1,227 @@
+{% if section == 'dashboard' %}
+  <div class="callout">
+    <div class="callout__title">Dashboard — passo a passo</div>
+    <ol class="steps">
+      <li>Comece cadastrando um <strong>Cliente</strong>.</li>
+      <li>Crie uma <strong>Avaliação</strong> com escopo e autorização.</li>
+      <li>Registre <strong>Achados</strong> com evidências e recomendações.</li>
+    </ol>
+    <div class="muted">Dica: use a página Ajuda para ver o fluxo completo.</div>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo (organização interna)</div>
+    <div class="muted">Clientes: 3 | Avaliações: 2 | Achados: 14</div>
+  </div>
+  <div class="muted">Atalhos: ROE/Autorização (Ajuda) e checklist de evidências.</div>
+{% elif section == 'clients' %}
+  <div class="callout">
+    <div class="callout__title">Clientes — passo a passo</div>
+    <ol class="steps">
+      <li>Cadastre a empresa e contato principal.</li>
+      <li>Use este cadastro como base para criar avaliações e achados.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo de preenchimento</div>
+    <div class="muted"><strong>Nome:</strong> ACME Tecnologia LTDA</div>
+    <div class="muted"><strong>Contato (nome):</strong> Fulano de Tal</div>
+    <div class="muted"><strong>Contato (email):</strong> secops@acme.com</div>
+    <div class="muted"><strong>Contato (telefone):</strong> +55 51 99999-0000</div>
+  </div>
+{% elif section == 'engagements' %}
+  <div class="callout">
+    <div class="callout__title">Avaliações — passo a passo</div>
+    <ol class="steps">
+      <li>Selecione o cliente.</li>
+      <li>Registre escopo e quem autorizou.</li>
+      <li>Depois adicione achados vinculados.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo de preenchimento</div>
+    <div class="muted"><strong>Título:</strong> Avaliação Externa — Jan/2026</div>
+    <div class="muted"><strong>Autorizado por:</strong> Responsável TI (nome/cargo)</div>
+    <div class="muted"><strong>Período:</strong> 2026-01-10 → 2026-01-15</div>
+    <div class="muted"><strong>Escopo (texto):</strong> Domínios autorizados, ambientes (prod/hml), janelas, restrições, contatos de emergência.</div>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Checklist rápido (ROE)</div>
+    <div class="muted">Autorização formal • Escopo • Contatos • Janelas • Restrições • Tratamento de dados</div>
+  </div>
+{% elif section == 'findings' %}
+  <div class="callout">
+    <div class="callout__title">Achados — passo a passo</div>
+    <ol class="steps">
+      <li>Vincule a uma avaliação para rastreabilidade.</li>
+      <li>Descreva impacto e contexto com clareza.</li>
+      <li>Evite dados sensíveis; prefira referências e horários.</li>
+      <li>Inclua recomendação prática de mitigação/correção.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo de preenchimento (didático)</div>
+    <div class="muted"><strong>Título:</strong> Cabeçalhos de segurança ausentes</div>
+    <div class="muted"><strong>Severidade:</strong> Baixa / Informativa</div>
+    <div class="muted"><strong>Descrição:</strong> Observou-se ausência de cabeçalhos que ajudam a reduzir riscos de navegação e exposição.</div>
+    <div class="muted"><strong>Evidência:</strong> URL afetada (sem parâmetros sensíveis) + horário + print interno referenciado por ID.</div>
+    <div class="muted"><strong>Recomendação:</strong> Definir política de headers no proxy/aplicação; validar em HML antes de produção.</div>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Checklist mínimo</div>
+    <div class="muted">Ativo • Data/hora • Evidência verificável • Impacto • Severidade • Recomendação • Validação pós-fix</div>
+  </div>
+{% elif section == 'dorks' %}
+  <div class="callout">
+    <div class="callout__title">Dorks — passo a passo</div>
+    <ol class="steps">
+      <li>Organize por categorias e tags.</li>
+      <li>Use status (Rascunho/Aprovado/Arquivado) para governança.</li>
+      <li>Se aplicável, vincule à avaliação correspondente.</li>
+    </ol>
+    <div class="muted">Observação: esta área é para gestão interna e uso autorizado.</div>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo de preenchimento (sem conteúdo pronto)</div>
+    <div class="muted"><strong>Categoria:</strong> Inventário</div>
+    <div class="muted"><strong>Status:</strong> Rascunho</div>
+    <div class="muted"><strong>Tags:</strong> discovery, inventory</div>
+    <div class="muted"><strong>Notas:</strong> Descrever objetivo interno, contexto e critérios de uso (sempre com autorização).</div>
+  </div>
+{% elif section == 'dork_categories' %}
+  <div class="callout">
+    <div class="callout__title">Categorias de Dorks — passo a passo</div>
+    <ol class="steps">
+      <li>Crie categorias consistentes com seu fluxo interno.</li>
+      <li>Volte em Dorks e selecione a categoria ao cadastrar.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Sugestões de categorias (organizacionais)</div>
+    <div class="muted">Inventário | Exposição | Revisão | Arquivados | Por cliente</div>
+  </div>
+{% elif section == 'templates' %}
+  <div class="callout">
+    <div class="callout__title">Templates — passo a passo</div>
+    <ol class="steps">
+      <li>Defina placeholders (ex.: <strong>target</strong>, <strong>keyword</strong>).</li>
+      <li>Use <strong>{{'{{'}}placeholder{{'}}'}}</strong> no template para marcar substituição.</li>
+      <li>Clique em <strong>Usar</strong> e gere um preview.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo de template (genérico)</div>
+    <div class="muted"><strong>Placeholders:</strong> target, keyword</div>
+    <div class="mono">{{'{{'}}keyword{{'}}'}} {{'{{'}}target{{'}}'}}</div>
+    <div class="muted">Dica: mantenha templates genéricos e registre o objetivo no campo “Notas internas”.</div>
+  </div>
+{% elif section == 'template_use' %}
+  <div class="callout">
+    <div class="callout__title">Usar Template — passo a passo</div>
+    <ol class="steps">
+      <li>Preencha valores apenas dentro do escopo autorizado.</li>
+      <li>Gere o preview e valide se está conforme padrão interno.</li>
+      <li>Se necessário, copie o resultado e registre como Dork.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo de valores</div>
+    <div class="muted"><strong>target:</strong> exemplo.com.br (domínio autorizado)</div>
+    <div class="muted"><strong>keyword:</strong> termo interno de inventário</div>
+  </div>
+{% elif section == 'roe' %}
+  <div class="callout">
+    <div class="callout__title">ROE/Autorização — checklist operacional</div>
+    <ol class="steps">
+      <li>Contrato/ROE assinado e responsável definido.</li>
+      <li>Escopo detalhado (ativos autorizados, ambientes, janelas, exclusões).</li>
+      <li>Contato de emergência e canal seguro para evidências.</li>
+      <li>Restrições operacionais (limite de carga, horários, funcionalidades sensíveis).</li>
+      <li>Tratamento e retenção de dados (o que pode ser armazenado e por quanto tempo).</li>
+      <li>Critério de encerramento e entrega do relatório.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Modelo (campos internos)</div>
+    <div class="muted">Cliente: ____ | Responsável: ____ | Janela: ____ | Contato emergência: ____</div>
+  </div>
+{% elif section == 'evidence' %}
+  <div class="callout">
+    <div class="callout__title">Evidências — checklist mínimo por achado</div>
+    <ol class="steps">
+      <li>Ativo afetado + avaliação vinculada.</li>
+      <li>Data/hora e ambiente (prod/hml).</li>
+      <li>Resumo do impacto (alto nível).</li>
+      <li>Evidência verificável (URL sem segredos / ID de print / header / log).</li>
+      <li>Recomendação e forma de validação pós-correção (checagem).</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo (texto seguro)</div>
+    <div class="muted">Referência: #IMG-YYYYMMDD-001 | URL: https://exemplo.com (sem parâmetros sensíveis)</div>
+  </div>
+{% elif section == 'comms' %}
+  <div class="callout">
+    <div class="callout__title">Comunicação responsável — templates</div>
+    <ol class="steps">
+      <li>Não enviar detalhes sensíveis por e-mail.</li>
+      <li>Usar referência/ID interno e propor canal seguro.</li>
+      <li>Explicar impacto em alto nível e próximos passos.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">E-mail (base)</div>
+    <div class="mono">
+Assunto: Notificação responsável — [ATIVO] (ref. [ID])<br><br>
+Olá, [NOME],<br><br>
+Identificamos um potencial problema de segurança no ativo [ATIVO]. Para evitar exposição indevida, não incluímos detalhes sensíveis aqui.<br>
+Podemos compartilhar evidências e recomendações em canal seguro/relatório.<br><br>
+Qual o melhor canal e janela para tratarmos a correção?<br><br>
+Atenciosamente,<br>
+[SEU NOME]
+    </div>
+  </div>
+{% elif section == 'playbooks' %}
+  <div class="callout">
+    <div class="callout__title">Playbooks — fluxo operacional</div>
+    <ol class="steps">
+      <li><strong>Pré</strong>: validar ROE/escopo/contatos/janelas e critérios de parada.</li>
+      <li><strong>Durante</strong>: registrar achados com evidências seguras, classificar severidade e escalonar quando necessário.</li>
+      <li><strong>Pós</strong>: validar correção, comunicar, encerrar e arquivar conforme política.</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Critérios de escalonamento (exemplos)</div>
+    <div class="muted">Severidade Alta/Crítica • Suspeita de exposição de dados • Impacto operacional • Requisição do cliente</div>
+  </div>
+{% elif section == 'findings_types' %}
+  <div class="callout">
+    <div class="callout__title">Tipos de achado — checklists rápidos</div>
+    <ol class="steps">
+      <li>Headers: evidenciar lista de headers (sem segredos) + antes/depois.</li>
+      <li>TLS: evidenciar hostname:porta + resumo alto nível da configuração.</li>
+      <li>Exposição: evidenciar caminho + print/ID interno; evitar baixar dados sensíveis.</li>
+      <li>CORS/Cookies/Auth: evidenciar comportamento e headers/flags (sem valores/credenciais).</li>
+    </ol>
+  </div>
+  <div class="card card--sub">
+    <div class="strong">Exemplo de escrita (Recomendação)</div>
+    <div class="muted">Ajustar configuração no proxy/aplicação para aplicar política mínima necessária, validar em HML e então promover para produção com monitoramento.</div>
+  </div>
+{% elif section == 'login' %}
+  <div class="callout">
+    <div class="callout__title">Login — passo a passo</div>
+    <ol class="steps">
+      <li>Abra o arquivo <strong>.env</strong> do projeto e defina <strong>APP_PASSWORD</strong>.</li>
+      <li>Se você trocar a senha, os usuários precisam usar a nova senha para entrar.</li>
+      <li>Use uma senha forte e mantenha o arquivo <strong>.env</strong> fora de repositórios públicos.</li>
+    </ol>
+  </div>
+{% else %}
+  <div class="callout">
+    <div class="callout__title">Ajuda</div>
+    <ol class="steps">
+      <li>Abra <strong>Ajuda</strong> no menu para o guia completo.</li>
+      <li>Use âncoras (ex.: <strong>/help#dorks</strong>) para ir direto ao ponto.</li>
+    </ol>
+  </div>
+{% endif %}

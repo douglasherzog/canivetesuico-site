@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+
+{% block title %}Avaliações - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead">
+    <h1 class="h1">Avaliações</h1>
+  </div>
+
+  <div class="callout">
+    <div class="callout__title">Passo a passo</div>
+    <ol class="steps">
+      <li>Selecione o <strong>Cliente</strong> e dê um título (ex.: "Revisão Q1").</li>
+      <li>Registre o <strong>escopo</strong> (ativos autorizados) e quem autorizou.</li>
+      <li>Depois registre os <strong>Achados</strong> vinculados a esta avaliação.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Nova avaliação</h2>
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="form--grid">
+        <label class="label">
+          Cliente
+          <select class="input" name="client_id" required>
+            <option value="">Selecione...</option>
+            {% for c in clients %}
+              <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="label">
+          Título
+          <input class="input" name="title" required />
+        </label>
+        <label class="label">
+          Autorizado por
+          <input class="input" name="authorized_by" />
+        </label>
+        <label class="label">
+          Início (texto)
+          <input class="input" name="start_date" placeholder="2025-01-15" />
+        </label>
+        <label class="label">
+          Fim (texto)
+          <input class="input" name="end_date" placeholder="2025-01-20" />
+        </label>
+      </div>
+      <label class="label">
+        Escopo
+        <textarea class="input" name="scope" rows="4" placeholder="Domínios/ativos autorizados, ambientes, janelas de teste..."></textarea>
+      </label>
+      <button class="btn" type="submit">Salvar</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Lista</h2>
+    <div class="table">
+      <div class="table__row table__head">
+        <div>Cliente</div>
+        <div>Título</div>
+        <div>Autorizado por</div>
+        <div>Período</div>
+      </div>
+      {% for e in items %}
+        <div class="table__row">
+          <div>{{ e.client.name }}</div>
+          <div>{{ e.title }}</div>
+          <div>{{ e.authorized_by or '-' }}</div>
+          <div>{{ (e.start_date or '-') }} → {{ (e.end_date or '-') }}</div>
+        </div>
+      {% else %}
+        <div class="muted">Nenhuma avaliação cadastrada.</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

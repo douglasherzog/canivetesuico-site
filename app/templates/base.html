@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{% block title %}Canivete Suíço - Plataforma Interna{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='img/herzog-developer-icon.svg') }}" type="image/svg+xml" />
+    <link rel="alternate icon" href="{{ url_for('static', filename='img/herzog-developer-icon.svg') }}" />
+    <link rel="apple-touch-icon" href="{{ url_for('static', filename='img/herzog-developer-icon.svg') }}" />
+    <link rel="manifest" href="{{ url_for('static', filename='site.webmanifest') }}" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+    <script defer src="{{ url_for('static', filename='js/help.js') }}"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar__inner">
+        <a class="brand" href="{{ url_for('main.index') }}">
+          <img class="brand__logo" src="{{ url_for('static', filename='img/herzog-developer-icon.svg') }}" alt="Herzog Developer" />
+          <span class="brand__text">Herzog Developer</span>
+        </a>
+        {% if session.get('authenticated') %}
+        <nav class="nav">
+          <a href="{{ url_for('main.dashboard') }}">Dashboard</a>
+          <a href="{{ url_for('main.clients') }}">Clientes</a>
+          <a href="{{ url_for('main.engagements') }}">Avaliações</a>
+          <a href="{{ url_for('main.findings') }}">Achados</a>
+          <a href="{{ url_for('main.audit') }}">Auditoria</a>
+          <a href="{{ url_for('main.dorks') }}">Dorks</a>
+          <a href="{{ url_for('main.dork_templates') }}">Templates</a>
+          <a href="{{ url_for('main.help_page') }}">Ajuda</a>
+        </nav>
+        <div class="actions">
+          {% if help_section and help_section != 'help' %}
+            <a class="btn btn--ghost" href="{{ url_for('main.help_page') }}#{{ help_section }}">Ajuda desta tela</a>
+            <button class="btn btn--ghost" type="button" data-help-open data-help-section="{{ help_section }}">?</button>
+          {% else %}
+            <button class="btn btn--ghost" type="button" data-help-open data-help-section="help">?</button>
+          {% endif %}
+          <form method="post" action="{{ url_for('main.logout') }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+            <button class="btn btn--ghost" type="submit">Sair</button>
+          </form>
+        </div>
+        {% endif %}
+      </div>
+    </header>
+
+    <main class="container">
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          <div class="flash">
+            {% for message in messages %}
+              <div class="flash__item">{{ message }}</div>
+            {% endfor %}
+          </div>
+        {% endif %}
+      {% endwith %}
+
+      {% block content %}{% endblock %}
+
+      <footer class="footer">
+        <div class="footer__inner">
+          <span>Uso interno.</span>
+          <span class="footer__credit">
+            <img class="brand__logo" src="{{ url_for('static', filename='img/herzog-developer-icon.svg') }}" alt="Herzog Developer" />
+            <span>Herzog Developer</span>
+          </span>
+        </div>
+      </footer>
+
+      <div class="modal" data-help-modal aria-hidden="true">
+        <div class="modal__backdrop" data-help-close></div>
+        <div class="modal__panel" role="dialog" aria-modal="true" aria-label="Ajuda">
+          <div class="modal__header">
+            <div class="modal__title">Ajuda</div>
+            <button class="btn btn--ghost" type="button" data-help-close>Fechar</button>
+          </div>
+          <div class="modal__body" data-help-body>
+            <div class="muted">Carregando...</div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

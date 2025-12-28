@@ -1,0 +1,146 @@
+{% extends 'base.html' %}
+
+{% block title %}Dorks - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead pagehead--row">
+    <h1 class="h1">Dorks (uso autorizado)</h1>
+    <div class="actions">
+      <a class="btn btn--ghost" href="{{ url_for('main.dorks_import') }}">Importar</a>
+      <a class="btn btn--ghost" href="{{ url_for('main.dorks_import_site') }}">Importar do site</a>
+      <a class="btn btn--ghost" href="{{ url_for('main.dork_categories') }}">Categorias</a>
+      <a class="btn btn--ghost" href="{{ url_for('main.dork_templates') }}">Templates</a>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="flash flash--info">
+      <div class="flash__item flash__item--info">
+        Esta área é para uso interno e autorizado. Não utilize fora de um contrato/ROE e escopo definido.
+      </div>
+    </div>
+
+    <div class="callout">
+      <div class="callout__title">Passo a passo</div>
+      <ol class="steps">
+        <li>Crie uma <strong>Categoria</strong> para organizar (ex.: "Inventário", "Exposição", "Arquivados").</li>
+        <li>Cadastre um dork e (se aplicável) vincule a uma <strong>Avaliação</strong>.</li>
+        <li>Use <strong>Status</strong> para governança interna (Rascunho/Aprovado/Arquivado).</li>
+        <li>Prefira registrar <strong>notas</strong> e <strong>tags</strong> para padronização e revisão da equipe.</li>
+      </ol>
+    </div>
+
+    <h2 class="h2">Novo dork</h2>
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="form--grid">
+        <label class="label">
+          Categoria
+          <select class="input" name="category_id">
+            <option value="">(sem categoria)</option>
+            {% for c in categories %}
+              <option value="{{ c.id }}">{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="label">
+          Avaliação (opcional)
+          <select class="input" name="engagement_id">
+            <option value="">(sem vínculo)</option>
+            {% for e in engagements %}
+              <option value="{{ e.id }}">{{ e.client.name }} — {{ e.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="label">
+          Status
+          <select class="input" name="status">
+            <option selected>Rascunho</option>
+            <option>Aprovado</option>
+            <option>Arquivado</option>
+          </select>
+        </label>
+        <label class="label">
+          Título
+          <input class="input" name="title" required />
+        </label>
+        <label class="label">
+          Tags (separadas por vírgula)
+          <input class="input" name="tags" placeholder="ex.: discovery, exposure, asset" />
+        </label>
+        <label class="label">
+          Propósito (opcional)
+          <input class="input" name="purpose" placeholder="ex.: identificar painel admin, buscar arquivos sensíveis" />
+        </label>
+      </div>
+
+      <label class="label">
+        Query
+        <textarea class="input" name="query" rows="2" required></textarea>
+      </label>
+      <label class="label">
+        Notas internas
+        <textarea class="input" name="notes" rows="3"></textarea>
+      </label>
+
+      <button class="btn" type="submit">Salvar</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="pagehead pagehead--row">
+      <h2 class="h2">Busca</h2>
+      <form method="get" class="form form--inline">
+        <input class="input" name="q" value="{{ q }}" placeholder="Buscar por título, query ou tags..." />
+        <select class="input" name="category">
+          <option value="">(todas categorias)</option>
+          {% for c in categories %}
+            <option value="{{ c.id }}" {% if category_filter == (c.id|string) %}selected{% endif %}>{{ c.name }}</option>
+          {% endfor %}
+        </select>
+        <select class="input" name="status">
+          <option value="">(todos status)</option>
+          {% for s in ['Rascunho','Aprovado','Arquivado'] %}
+            <option value="{{ s }}" {% if status_filter == s %}selected{% endif %}>{{ s }}</option>
+          {% endfor %}
+        </select>
+        <button class="btn" type="submit">Filtrar</button>
+      </form>
+    </div>
+
+    <div class="table">
+      <div class="table__row table__head">
+        <div>Título</div>
+        <div>Categoria</div>
+        <div>Status</div>
+        <div>Ações</div>
+      </div>
+      {% for d in items %}
+        <div class="table__row">
+          <div>
+            <div class="strong">{{ d.title }}</div>
+            <div class="mono muted">{{ d.query_text }}</div>
+            {% if d.purpose %}<div class="muted">{{ d.purpose }}</div>{% endif %}
+            {% if d.notes %}<div class="muted">{{ d.notes }}</div>{% endif %}
+            <div class="muted">Tags: {{ d.tags or '-' }}</div>
+          </div>
+          <div>{{ d.category.name if d.category else '-' }}</div>
+          <div><span class="pill">{{ d.status }}</span></div>
+          <div class="actions">
+            <a class="btn btn--ghost" href="{{ url_for('main.dork_edit', dork_id=d.id) }}">Editar</a>
+            <form method="post" action="{{ url_for('main.dork_clone', dork_id=d.id) }}">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn btn--ghost" type="submit">Duplicar</button>
+            </form>
+            <form method="post" action="{{ url_for('main.dork_delete', dork_id=d.id) }}" onsubmit="return confirm('Excluir este dork?');">
+              <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+              <button class="btn btn--danger" type="submit">Excluir</button>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <div class="muted">Nenhum dork cadastrado.</div>
+      {% endfor %}
+    </div>
+  </div>
+{% endblock %}

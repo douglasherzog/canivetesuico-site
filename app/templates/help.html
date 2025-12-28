@@ -1,0 +1,270 @@
+{% extends 'base.html' %}
+
+{% block title %}Ajuda - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <h1 class="h1">Ajuda (guia rápido)</h1>
+
+  <div class="card">
+    <h2 class="h2">Navegação rápida</h2>
+    <div class="actions">
+      <a class="btn btn--ghost" href="#dashboard">Dashboard</a>
+      <a class="btn btn--ghost" href="#clients">Clientes</a>
+      <a class="btn btn--ghost" href="#engagements">Avaliações</a>
+      <a class="btn btn--ghost" href="#findings">Achados</a>
+      <a class="btn btn--ghost" href="#dorks">Dorks</a>
+      <a class="btn btn--ghost" href="#templates">Templates</a>
+      <a class="btn btn--ghost" href="#roe">ROE/Autorização</a>
+      <a class="btn btn--ghost" href="#evidence">Evidências</a>
+      <a class="btn btn--ghost" href="#comms">Comunicação</a>
+      <a class="btn btn--ghost" href="#playbooks">Playbooks</a>
+      <a class="btn btn--ghost" href="#findings-types">Tipos de achado</a>
+    </div>
+  </div>
+
+  <div class="card" id="dashboard">
+    <h2 class="h2">Dashboard</h2>
+    <ol class="steps">
+      <li>Use como visão geral do que já foi cadastrado.</li>
+      <li>Siga o fluxo Cliente → Avaliação → Achados.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="clients">
+    <h2 class="h2">Clientes</h2>
+    <ol class="steps">
+      <li>Cadastre empresa e contato principal.</li>
+      <li>Depois crie avaliações vinculadas ao cliente.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="engagements">
+    <h2 class="h2">Avaliações</h2>
+    <ol class="steps">
+      <li>Registre escopo e autorização.</li>
+      <li>Vincule achados para rastreabilidade.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="findings">
+    <h2 class="h2">Achados</h2>
+    <ol class="steps">
+      <li>Use título claro e severidade consistente.</li>
+      <li>Em evidências, prefira referências e evite dados sensíveis.</li>
+      <li>Inclua recomendação prática de correção.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="dorks">
+    <h2 class="h2">Dorks</h2>
+    <p class="muted">Gestão interna e uso autorizado, com vínculo opcional a avaliações.</p>
+    <ol class="steps">
+      <li>Organize por categorias, tags e status.</li>
+      <li>Use o status para revisão interna (Rascunho/Aprovado/Arquivado).</li>
+    </ol>
+  </div>
+
+  <div class="card" id="templates">
+    <h2 class="h2">Templates</h2>
+    <p class="muted">Construtor por substituição de placeholders (sem listas prontas).</p>
+    <ol class="steps">
+      <li>Cadastre placeholders e o template interno.</li>
+      <li>Use a tela “Usar” para preencher e gerar preview.</li>
+      <li>Se quiser, copie o preview e registre como Dork.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="roe">
+    <h2 class="h2">Checklist — pré-requisitos de autorização / ROE</h2>
+    <p class="muted">Antes de qualquer atividade, registre e valide estes itens internamente.</p>
+    <ol class="steps">
+      <li><strong>Autorização formal</strong>: contrato/ROE assinado, com data e responsável.</li>
+      <li><strong>Escopo</strong>: domínios/ativos autorizados, ambientes (prod/hml), janelas e exclusões.</li>
+      <li><strong>Contato responsável</strong>: nome/cargo + canal (e-mail/telefone) e SLA de resposta.</li>
+      <li><strong>Janelas e restrições</strong>: limites de carga, horários proibidos, e operações sensíveis.</li>
+      <li><strong>Tratamento de dados</strong>: o que pode ser coletado/armazenado, retenção e acesso.</li>
+      <li><strong>Plano de contingência</strong>: como agir se houver indisponibilidade ou risco operacional.</li>
+      <li><strong>Critério de encerramento</strong>: data final, escopo final, e forma de entrega do relatório.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="evidence">
+    <h2 class="h2">Checklist — evidências mínimas por achado</h2>
+    <p class="muted">Objetivo: reprodutibilidade interna, clareza para o cliente e mínima exposição de dados sensíveis.</p>
+    <ol class="steps">
+      <li><strong>Contexto</strong>: avaliação vinculada, ativo afetado e data/hora.</li>
+      <li><strong>Impacto</strong>: o que pode acontecer (risco para negócio), em linguagem clara.</li>
+      <li><strong>Evidência</strong>: referência verificável (URL sem segredos, ID de print interno, header relevante, etc.).</li>
+      <li><strong>Severidade</strong>: critério interno (ex.: Crit./Alta/Média/Baixa/Info).</li>
+      <li><strong>Recomendação</strong>: ação de correção (config/hardening/validação/logs) e onde aplicar.</li>
+      <li><strong>Validação</strong>: como confirmar correção (checagem pós-fix, sem detalhar exploração).</li>
+    </ol>
+    <div class="card card--sub">
+      <div class="strong">Modelo de evidência (texto seguro)</div>
+      <div class="muted">Ativo: https://exemplo.com</div>
+      <div class="muted">Data/hora: 2025-12-28 14:10 (UTC-03)</div>
+      <div class="muted">Referência: Print interno #IMG-2025-12-28-001</div>
+    </div>
+  </div>
+
+  <div class="card" id="comms">
+    <h2 class="h2">Templates — comunicação responsável com o cliente</h2>
+    <p class="muted">Use estes textos como base (ajuste para seu contexto e jurídico). Evite detalhes sensíveis por e-mail.</p>
+
+    <div class="card card--sub">
+      <div class="strong">E-mail inicial (notificação de achado)</div>
+      <div class="mono">
+Assunto: Notificação responsável — potencial vulnerabilidade em [ATIVO] (referência [ID])<br><br>
+Olá, [NOME],<br><br>
+Identificamos um potencial problema de segurança no ativo [ATIVO], dentro de um contexto autorizado de avaliação/consultoria.<br>
+Resumo: [RESUMO NÃO SENSÍVEL].<br>
+Impacto (alto nível): [IMPACTO].<br><br>
+Para evitar exposição indevida, não incluímos detalhes sensíveis por e-mail. Podemos compartilhar evidências e recomendações em canal seguro e/ou relatório.<br><br>
+Você confirma o melhor contato/canal e janela para tratarmos a correção?<br><br>
+Atenciosamente,<br>
+[SEU NOME] — [EMPRESA]
+      </div>
+    </div>
+
+    <div class="card card--sub">
+      <div class="strong">Follow-up (prazo / confirmação)</div>
+      <div class="mono">
+Assunto: Follow-up — [ATIVO] (referência [ID])<br><br>
+Olá, [NOME],<br><br>
+Reforçando nossa notificação sobre o item [ID] no ativo [ATIVO].<br>
+Você consegue confirmar se já há previsão de correção e qual canal para validação pós-ajuste?<br><br>
+Atenciosamente,<br>
+[SEU NOME]
+      </div>
+    </div>
+
+    <div class="card card--sub">
+      <div class="strong">Estrutura de relatório (sumário)</div>
+      <ol class="steps">
+        <li>Sumário executivo (contexto, escopo, principais riscos, próximos passos).</li>
+        <li>Metodologia (alto nível) e limitações (escopo e janelas).</li>
+        <li>Achados (por severidade): descrição, impacto, evidências, recomendação, validação pós-fix.</li>
+        <li>Plano de correção sugerido (prioridades e responsáveis).</li>
+        <li>Anexos (IDs de prints internos, referências).</li>
+      </ol>
+    </div>
+  </div>
+
+  <div class="card" id="playbooks">
+    <h2 class="h2">Playbooks operacionais (processo)</h2>
+    <p class="muted">Fluxo operacional para padronizar o trabalho interno, evidências e comunicação com o cliente.</p>
+
+    <h3 class="h2">Pré-avaliação</h3>
+    <ol class="steps">
+      <li>Validar <strong>ROE/Autorização</strong> (contrato, responsável, datas) e registrar em Avaliações.</li>
+      <li>Confirmar <strong>escopo</strong> (ativos, ambientes, janelas, exclusões) e contatos de emergência.</li>
+      <li>Definir <strong>critérios de parada</strong>: indisponibilidade, risco operacional, suspeita de dados sensíveis.</li>
+      <li>Definir <strong>padrão de evidência</strong>: IDs de prints internos, horários, formato de logs.</li>
+    </ol>
+
+    <h3 class="h2">Durante</h3>
+    <ol class="steps">
+      <li>Registrar tudo como <strong>Achado</strong> vinculado à Avaliação, com data/hora e ativo.</li>
+      <li>Classificar severidade usando um critério consistente (ex.: Crit./Alta/Média/Baixa/Info).</li>
+      <li><strong>Escalonar internamente</strong> quando houver risco alto/impacto operacional/suspeita de exposição de dados.</li>
+      <li>Evitar coletar/armazenar segredos. Preferir referências e IDs internos.</li>
+    </ol>
+
+    <h3 class="h2">Pós</h3>
+    <ol class="steps">
+      <li>Validar pós-correção com checagens de confirmação e registrar “Validação” no achado.</li>
+      <li>Comunicar o cliente usando templates (alto nível, sem detalhes sensíveis por e-mail).</li>
+      <li>Encerrar avaliação: atualizar status interno, anexar relatório, e arquivar evidências conforme política.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="findings-types">
+    <h2 class="h2">Checklists por tipo de achado (sem exploração)</h2>
+    <p class="muted">Para cada tipo: o que observar, como evidenciar, como recomendar correção e como validar pós-fix.</p>
+
+    <h3 class="h2">Headers</h3>
+    <ol class="steps">
+      <li><strong>Observar:</strong> ausência/configuração fraca de headers de segurança.</li>
+      <li><strong>Evidenciar:</strong> URL + data/hora + lista de headers observados (sem segredos).</li>
+      <li><strong>Recomendar:</strong> política de headers no proxy/app; aplicar primeiro em HML.</li>
+      <li><strong>Validar pós-fix:</strong> comparar headers antes/depois e registrar referência (print/log ID).</li>
+    </ol>
+
+    <h3 class="h2">TLS</h3>
+    <ol class="steps">
+      <li><strong>Observar:</strong> versões antigas habilitadas, suites fracas, cadeia de certificado, HSTS.</li>
+      <li><strong>Evidenciar:</strong> hostname:porta + data/hora + resumo alto nível da configuração.</li>
+      <li><strong>Recomendar:</strong> política de TLS moderna; rotação/renovação de certificados; HSTS conforme compatibilidade.</li>
+      <li><strong>Validar pós-fix:</strong> confirmar parâmetros de TLS e registrar mudança (referência).</li>
+    </ol>
+
+    <h3 class="h2">Exposição de arquivos / diretórios</h3>
+    <ol class="steps">
+      <li><strong>Observar:</strong> arquivos públicos indevidos, listagem de diretórios, backups expostos.</li>
+      <li><strong>Evidenciar:</strong> caminho afetado + print/ID interno + sem baixar dados sensíveis.</li>
+      <li><strong>Recomendar:</strong> remover arquivos, bloquear rotas, revisar regras do servidor/CI/CD.</li>
+      <li><strong>Validar pós-fix:</strong> confirmar resposta esperada (ex.: 404/403) e registrar.</li>
+    </ol>
+
+    <h3 class="h2">Configuração (hardening)</h3>
+    <ol class="steps">
+      <li><strong>Observar:</strong> banners, versões expostas, endpoints administrativos, debug ligado.</li>
+      <li><strong>Evidenciar:</strong> endpoint + header/banner + horário + ambiente.</li>
+      <li><strong>Recomendar:</strong> desabilitar debug, reduzir exposição de versão, proteger rotas/admin.</li>
+      <li><strong>Validar pós-fix:</strong> confirmar remoção do banner/debug e registrar evidência.</li>
+    </ol>
+
+    <h3 class="h2">Auth (autenticação/autorização)</h3>
+    <ol class="steps">
+      <li><strong>Observar:</strong> políticas de senha, MFA, sessão, permissões e controles de acesso.</li>
+      <li><strong>Evidenciar:</strong> descrição do comportamento observado + logs/prints internos (sem credenciais).</li>
+      <li><strong>Recomendar:</strong> MFA, políticas de sessão, revisão de permissões, rate limiting e logs.</li>
+      <li><strong>Validar pós-fix:</strong> confirmar comportamento esperado e registrar referência.</li>
+    </ol>
+
+    <h3 class="h2">CORS</h3>
+    <ol class="steps">
+      <li><strong>Observar:</strong> origens amplas, credenciais liberadas sem necessidade, wildcard indevido.</li>
+      <li><strong>Evidenciar:</strong> endpoint + headers de CORS observados (alto nível) + horário.</li>
+      <li><strong>Recomendar:</strong> allowlist por origem, restringir métodos/headers, rever credenciais.</li>
+      <li><strong>Validar pós-fix:</strong> confirmar headers ajustados e registrar comparação.</li>
+    </ol>
+
+    <h3 class="h2">Cookies</h3>
+    <ol class="steps">
+      <li><strong>Observar:</strong> ausência de flags (Secure/HttpOnly/SameSite), escopo de domínio/path.</li>
+      <li><strong>Evidenciar:</strong> nomes dos cookies (sem valores) + flags observadas + URL/hora.</li>
+      <li><strong>Recomendar:</strong> definir flags e escopo mínimo necessário; revisar sessão.</li>
+      <li><strong>Validar pós-fix:</strong> confirmar flags após correção e registrar evidência.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Como usar o sistema (fluxo sugerido)</h2>
+    <ol class="steps">
+      <li>Cadastre o <strong>Cliente</strong> (empresa e contatos).</li>
+      <li>Crie uma <strong>Avaliação</strong> e registre o <strong>escopo</strong> e a <strong>autorização</strong> (ROE/contrato).</li>
+      <li>Registre os <strong>Achados</strong> com evidências e recomendações.</li>
+      <li>(Opcional) Use <strong>Templates</strong> para padronizar consultas internas (substituição de placeholders) e salve como <strong>Dorks</strong>.</li>
+      <li>Mantenha tudo vinculado à avaliação para rastreabilidade.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Boas práticas internas</h2>
+    <ul class="steps">
+      <li>Trabalhe sempre com autorização explícita e escopo definido.</li>
+      <li>Evite dados sensíveis nos campos de texto. Prefira referências/identificadores.</li>
+      <li>Padronize severidade e recomendações para facilitar relatórios.</li>
+      <li>Use status (Rascunho/Aprovado/Arquivado) para governança interna.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2 class="h2">Sobre Dorks e Templates</h2>
+    <p class="muted">
+      Esta área é para <strong>gestão interna</strong>. O sistema não fornece listas prontas nem gera automaticamente consultas ofensivas.
+      Você cadastra seus próprios templates e usa apenas dentro de escopo autorizado.
+    </p>
+  </div>
+{% endblock %}

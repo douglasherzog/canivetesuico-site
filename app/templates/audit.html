@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block title %}Auditoria - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead pagehead--row">
+    <h1 class="h1">Auditoria por URL</h1>
+  </div>
+
+  <div class="card">
+    <div class="flash flash--info">
+      <div class="flash__item flash__item--info">
+        Use apenas com autorização explícita (ROE/contrato). O modo avançado faz testes ativos leves.
+      </div>
+    </div>
+
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <label class="label">
+        URL/Host alvo
+        <input class="input" name="target" placeholder="https://exemplo.com" required />
+      </label>
+
+      <div class="form--grid">
+        <label class="label">
+          Modo
+          <select class="input" name="mode">
+            <option value="standard" selected>Padrão (não-invasivo)</option>
+            <option value="advanced">Avançado (testes ativos leves)</option>
+          </select>
+        </label>
+        <label class="label">
+          Máx. páginas (crawl)
+          <input class="input" name="max_pages" type="number" min="10" max="300" value="50" />
+        </label>
+        <label class="label">
+          Timeout por requisição (s)
+          <input class="input" name="timeout_seconds" type="number" min="3" max="30" value="10" />
+        </label>
+      </div>
+
+      <label class="label">
+        <input type="checkbox" name="ack" required />
+        Eu confirmo que tenho autorização para auditar este alvo.
+      </label>
+
+      <label class="label">
+        ROE / Justificativa (autorização / ticket / contrato)
+        <textarea class="input" name="justification" rows="3" placeholder="Ex.: Contrato #123, autorização por Fulano em 2025-12-28, escopo: exemplo.com" required></textarea>
+      </label>
+
+      <button class="btn" type="submit">Executar auditoria</button>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Dork - Canivete Suíço{% endblock %}
+
+{% block content %}
+  <div class="pagehead pagehead--row">
+    <h1 class="h1">Editar dork</h1>
+    <a class="btn btn--ghost" href="{{ url_for('main.dorks') }}">Voltar</a>
+  </div>
+
+  <div class="callout">
+    <div class="callout__title">Passo a passo</div>
+    <ol class="steps">
+      <li>Ajuste o <strong>Status</strong> conforme revisão interna (Rascunho/Aprovado/Arquivado).</li>
+      <li>Use <strong>Tags</strong> para facilitar busca e padronização.</li>
+      <li>Se possível, vincule a uma <strong>Avaliação</strong> para registrar o contexto.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <form method="post" class="form">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+      <div class="form--grid">
+        <label class="label">
+          Categoria
+          <select class="input" name="category_id">
+            <option value="">(sem categoria)</option>
+            {% for c in categories %}
+              <option value="{{ c.id }}" {% if dork.category_id == c.id %}selected{% endif %}>{{ c.name }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="label">
+          Avaliação (opcional)
+          <select class="input" name="engagement_id">
+            <option value="">(sem vínculo)</option>
+            {% for e in engagements %}
+              <option value="{{ e.id }}" {% if dork.engagement_id == e.id %}selected{% endif %}>{{ e.client.name }} — {{ e.title }}</option>
+            {% endfor %}
+          </select>
+        </label>
+        <label class="label">
+          Status
+          <select class="input" name="status">
+            <option {% if dork.status=='Rascunho' %}selected{% endif %}>Rascunho</option>
+            <option {% if dork.status=='Aprovado' %}selected{% endif %}>Aprovado</option>
+            <option {% if dork.status=='Arquivado' %}selected{% endif %}>Arquivado</option>
+          </select>
+        </label>
+        <label class="label">
+          Título
+          <input class="input" name="title" value="{{ dork.title }}" required />
+        </label>
+        <label class="label">
+          Tags (separadas por vírgula)
+          <input class="input" name="tags" value="{{ dork.tags or '' }}" />
+        </label>
+      </div>
+
+      <label class="label">
+        Query
+        <textarea class="input" name="query" rows="3" required>{{ dork.query_text }}</textarea>
+      </label>
+
+      <label class="label">
+        Propósito (opcional)
+        <input class="input" name="purpose" value="{{ dork.purpose or '' }}" />
+      </label>
+
+      <label class="label">
+        Notas internas
+        <textarea class="input" name="notes" rows="4">{{ dork.notes or '' }}</textarea>
+      </label>
+
+      <div class="actions">
+        <button class="btn" type="submit">Salvar</button>
+        <a class="btn btn--ghost" href="{{ url_for('main.dorks') }}">Cancelar</a>
+      </div>
+    </form>
+  </div>
+
+  <div class="card">
+    <div class="actions">
+      <form method="post" action="{{ url_for('main.dork_delete', dork_id=dork.id) }}" onsubmit="return confirm('Excluir este dork?');">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+        <button class="btn btn--danger" type="submit">Excluir</button>
+      </form>
+    </div>
+  </div>
+{% endblock %}
